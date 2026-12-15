@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sijuraj — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#1e0811;--bg2:#2c0e1b;--card:#361424;--line:#5a2540;--ink:#fcf1ea;--soft:#dcbcc3;--acc:#f2a65a;--acc2:#ffd2a6;--on:#1e0d02;--o1:#8a1f45;--o2:#f2a65a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;transition:background .5s}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.6vw,48px);font-weight:600;margin-bottom:14px}
+h3{font-size:19px;line-height:1.3;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--acc2);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.band{position:relative;padding-block:clamp(56px,8vw,110px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{position:relative;max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px;max-width:62ch}
+.alt{background:var(--bg2)}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;transition:transform .25s,box-shadow .25s}
+.btn.p{background:var(--acc);color:var(--on);box-shadow:0 10px 30px -10px var(--acc)}
+.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.6s ease-in-out infinite}
+.btn.s{border:1.5px solid var(--line);color:var(--ink)}
+.btn:hover{transform:translateY(-3px)}
+.btn.p:hover{box-shadow:0 16px 40px -10px var(--acc)}
+.btn.s:hover{border-color:var(--acc)}
+@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+nav b{font:700 19px Sora,sans-serif;flex:none}
+nav b i{font-style:normal;color:var(--acc)}
+.scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.scroll::-webkit-scrollbar{display:none}
+.scroll a{flex:none;color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;transition:color .2s,background .2s}
+.scroll a:hover{color:var(--ink);background:var(--card)}
+.navcta{flex:none;min-height:44px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{overflow:hidden;padding-top:clamp(48px,7vw,96px)}
+.orb{position:absolute;border-radius:50%;pointer-events:none;opacity:.55}
+.orb.a{width:620px;height:620px;left:-180px;top:-200px;background:radial-gradient(circle,var(--o1) 0,transparent 65%);animation:drift 18s ease-in-out infinite alternate}
+.orb.b{width:520px;height:520px;right:-160px;bottom:-220px;background:radial-gradient(circle,var(--o2) 0,transparent 62%);opacity:.35;animation:drift 22s ease-in-out infinite alternate-reverse}
+.grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.18;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%)}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,60px) scale(1.15)}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
+.kick{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--soft);margin-bottom:22px}
+.kick i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{font-size:clamp(52px,9vw,112px);font-weight:700;letter-spacing:-.03em;line-height:.98}
+.hero h1 span{display:inline-block;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.value{font:600 clamp(21px,2.6vw,30px)/1.25 Sora,sans-serif;margin:18px 0 14px;max-width:24ch;animation:up .9s .15s cubic-bezier(.2,.8,.2,1) both}
+.hero .lead{animation:up .9s .3s cubic-bezier(.2,.8,.2,1) both}
+.hero .btns{animation:up .9s .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* portrait */
+.stage{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto}
+.ring{position:absolute;inset:6%;border-radius:50%;border:1.5px dashed var(--line);animation:spin 40s linear infinite}
+.ring.two{inset:0;border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);animation-duration:60s;animation-direction:reverse}
+.ring.two::before{content:"";position:absolute;top:12%;left:12%;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 18px var(--acc)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.face{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--card),var(--bg2) 70%);border:2px solid var(--line);display:grid;place-items:center;text-align:center;overflow:hidden}
+.face b{display:block;font:700 clamp(80px,12vw,130px)/1 Sora,sans-serif;background:linear-gradient(140deg,var(--ink),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.face small{display:block;font-size:13px;color:var(--soft);margin-top:6px}
+.chip{position:absolute;display:flex;flex-direction:column;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);box-shadow:0 18px 40px -18px #000;animation:float 6s ease-in-out infinite}
+.chip strong{font:700 22px/1.1 Sora,sans-serif;color:var(--acc)}
+.chip span{font-size:13px;color:var(--soft);line-height:1.3}
+.chip.c1{top:4%;right:-2%}
+.chip.c2{bottom:20%;left:-6%;animation-delay:-2s}
+.chip.c3{bottom:-2%;right:6%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* trust counters */
+.trust{background:var(--acc);color:var(--on);padding-block:clamp(36px,5vw,60px)}
+.trust .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.stat{padding:4px clamp(10px,2vw,24px);border-left:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat strong{display:block;font:700 clamp(34px,4.6vw,56px)/1 Sora,sans-serif;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.stat p{font-size:15px;line-height:1.4;margin:0;font-weight:500}
+.banks{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:26px;font:600 18px Sora,sans-serif;color:var(--soft)}
+.banks small{font:500 14px Inter,sans-serif}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;overflow:hidden}
+.card::before{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 40%,transparent),transparent 70%);opacity:0;transition:opacity .4s}
+.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--acc) 60%,var(--line));box-shadow:0 24px 50px -24px #000}
+.card:hover::before{opacity:1}
+.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);margin-bottom:18px}
+.ic svg{width:26px;height:26px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--soft);margin:0;font-size:15.5px}
+.ctaline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:30px;padding:22px 26px;border-radius:20px;border:1px dashed var(--line)}
+.ctaline p{margin:0;font:600 19px Sora,sans-serif}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.big{font:500 clamp(20px,2.2vw,25px)/1.45 Sora,sans-serif;margin-bottom:18px}
+.big em{font-style:normal;color:var(--acc)}
+
+/* timeline */
+.tl{position:relative;margin-top:36px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--acc),var(--line));transform-origin:top}
+.js .tl:not(.in)::before{transform:scaleY(0)}
+.tl::before{transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.job{position:relative;padding:0 0 30px}
+.job::before{content:"";position:absolute;left:-32px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:3px solid var(--acc)}
+.job.now::before{background:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 25%,transparent);animation:pulse 2s infinite}
+.jc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;transition:border-color .3s,transform .3s}
+.jc:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));transform:translateX(6px)}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-bottom:10px}
+.when{font-size:14px;color:var(--acc2);font-weight:600}
+.bank{color:var(--soft);font-weight:500}
+.jc ul{margin:0;padding-left:20px;color:var(--soft)}
+.jc li{margin-bottom:6px;max-width:72ch}
+.cur{display:inline-block;background:var(--acc);color:var(--on);font:600 12px Inter,sans-serif;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+
+/* awards */
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:30px}
+.aw strong{display:block;font:700 32px/1.1 Sora,sans-serif;color:var(--acc);margin-bottom:10px}
+.aw .medal{position:absolute;right:20px;top:20px;width:34px;height:34px;color:color-mix(in srgb,var(--acc) 70%,var(--soft));opacity:.8}
+
+/* marquee */
+.mq{overflow:hidden;padding-block:22px;border-block:1px solid var(--line);margin-top:34px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq div{display:flex;gap:14px;width:max-content;animation:slide 38s linear infinite}
+.mq:hover div{animation-play-state:paused}
+.mq span{flex:none;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 16px Sora,sans-serif;white-space:nowrap}
+.mq span:nth-child(3n+1){border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+@keyframes slide{to{transform:translateX(-50%)}}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.groups h3{color:var(--acc);margin-bottom:10px}
+.groups ul{margin:0;padding-left:18px;color:var(--soft)}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.edu h3{margin-bottom:14px}
+.item{margin-bottom:14px}
+.item b{display:block;font-weight:600}
+.item span{color:var(--soft);font-size:15px}
+
+/* contact */
+.contact{overflow:hidden}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.contact h2{font-size:clamp(36px,5.6vw,64px)}
+.cl{list-style:none;margin:0;padding:8px 26px;background:var(--card);border:1px solid var(--line);border-radius:22px}
+.cl li{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+.cl li:last-child{border-bottom:0}
+.cl li span{color:var(--soft)}
+.cl a,.cl b{font-weight:600;overflow-wrap:anywhere}
+footer{padding:28px max(5vw,16px) calc(28px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--soft);text-align:center;border-top:1px solid var(--line)}
+
+
+/* scroll reveal (only with JS) */
+.js .rv:not(.in){opacity:0;transform:translateY(34px)}
+.rv{transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+@media(max-width:900px){
+ .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .stage{max-width:340px}
+ .trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+ .stat:nth-child(odd){border-left:0;padding-left:0}
+ .stat:last-child{grid-column:1/-1}
+ .svc,.groups,.edu{grid-template-columns:minmax(0,1fr)}
+ .scroll{display:none}
+ .navcta{margin-left:auto}
+}
+@media(max-width:480px){
+ .chip.c2{left:-2%}
+ .chip.c1{right:0}
+ .chip{padding:10px 12px}
+ .chip strong{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .rv:not(.in){opacity:1;transform:none}
+ .js .tl:not(.in)::before{transform:none}
+ .mq div{flex-wrap:wrap;width:auto}
+ .mq span[aria-hidden]{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+ <b>Sijuraj<i>.</i></b>
+ <div class="scroll">
+  <a href="#services">Services</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#skills">Skills</a>
+ </div>
+ <a class="btn p navcta" href="#contact">Get in touch</a>
+</div></nav>
+
+<header class="band hero">
+ <div class="orb a"></div><div class="orb b"></div><div class="grid"></div>
+ <div class="wrap">
+  <div>
+   <div class="kick"><i></i>Deputy Manager II, Relationship Manager at ICICI Bank</div>
+   <h1><span>Sijuraj</span></h1>
+   <p class="value">Your banking, handled by someone who knows it inside out.</p>
+   <p class="lead">8+ years across ICICI Bank, IndusInd Bank and Axis Bank, helping corporate, high-value and non-resident clients with loans, investments, insurance and trade finance.</p>
+   <div class="btns">
+    <a class="btn p" href="#contact">Get in touch</a>
+    <a class="btn s" href="#services">How I can help</a>
+   </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <div class="ring two"></div><div class="ring"></div>
+   <div class="face"><div><b>S</b><small>Photo coming soon</small></div></div>
+   <div class="chip c1"><strong>8+ years</strong><span>in banking</span></div>
+   <div class="chip c2"><strong>Best Performer</strong><span>of the Year 2018–19</span></div>
+   <div class="chip c3"><strong>₹3 crore</strong><span>loan milestone</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="trust" aria-label="Track record"><div class="wrap">
+ <div class="stat rv"><strong class="num" data-to="8" data-suf="+">8+</strong><p>Years of banking experience</p></div>
+ <div class="stat rv d1"><strong class="num" data-to="3">3</strong><p>Leading banks: ICICI, IndusInd, Axis</p></div>
+ <div class="stat rv d2"><strong class="num" data-to="5">5</strong><p>Roles, from executive to deputy manager</p></div>
+ <div class="stat rv d3"><strong class="num" data-to="3" data-pre="₹" data-suf=" cr">₹3 cr</strong><p>Loan products milestone at Axis Bank</p></div>
+ <div class="stat rv d3"><strong class="num" data-to="3" data-suf="×">3×</strong><p>Life Insurance Oscar Trophy winner</p></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+ <h2 class="rv">How I can help you</h2>
+ <p class="lead rv">Whether you're growing a business, building wealth or banking from abroad, you get one person who handles it end to end.</p>
+ <div class="svc">
+  <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M3 21h18M12 3l9 5H3z"/></svg></div><h3>Loans</h3><p>Guidance on the right loan products for you, the area where I reached a ₹3 crore milestone at Axis Bank.</p></div>
+  <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><h3>Investments and wealth</h3><p>Tailored advice on wealth management and investments, matched to your goals.</p></div>
+  <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Insurance</h3><p>Life and general insurance from an IRDA licence holder and three-time Life Insurance Oscar Trophy winner.</p></div>
+  <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>NRI banking</h3><p>Advice for non-resident clients on wealth management, investments and international banking.</p></div>
+  <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></div><h3>Trade finance</h3><p>Foreign remittance, letters of credit and bank guarantees, handled with full regulatory compliance.</p></div>
+  <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg></div><h3>Business and high-value clients</h3><p>A dedicated relationship for corporate and high-value individual clients, with one point of contact.</p></div>
+ </div>
+ <div class="ctaline rv"><p>Have something in mind? Let's talk it through.</p><a class="btn p" href="#contact">Get in touch</a></div>
+</div></section>
+
+<section class="band alt about" id="about"><div class="wrap">
+ <h2 class="rv">Why clients work with me</h2>
+ <div>
+  <p class="big rv">Results-driven banking professional with <em>8+ years</em> of progressive experience across ICICI Bank, IndusInd Bank, and Axis Bank, with a proven track record of leading high-performing sales teams, managing diverse client portfolios, and consistently exceeding revenue targets.</p>
+  <p class="lead rv">Hands-on expertise in trade finance, wealth management, non-resident banking, and branch-level operations, combined with strong people management, compliance oversight, and business development capabilities.</p>
+ </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+ <h2 class="rv">Experience</h2>
+ <p class="lead rv">Five roles across three banks, each one a step up.</p>
+ <div class="tl">
+  <article class="job now rv"><div class="jc">
+   <div class="jh"><div><h3>Deputy Manager II, Relationship Manager <span class="cur">Current</span></h3><div class="bank">ICICI Bank Limited</div></div><div class="when">Oct 2023 to present</div></div>
+   <ul>
+    <li>Lead a team of operations and compliance specialists, overseeing trade and wealth management activities and end-to-end transaction integrity.</li>
+    <li>Manage and grow relationships with corporate and high-value individual clients, driving branch revenue through strategic cross-selling of loans, investments, and insurance.</li>
+    <li>Oversee trade transactions including foreign remittance, LC, and BG with full regulatory compliance.</li>
+    <li>Monitor team KPIs, coach members, and implement performance strategies to consistently meet and exceed targets.</li>
+   </ul>
+  </div></article>
+  <article class="job rv"><div class="jc">
+   <div class="jh"><div><h3>Deputy Manager, NR ARM</h3><div class="bank">IndusInd Bank Limited</div></div><div class="when">Feb 2022 to Oct 2023</div></div>
+   <ul>
+    <li>Managed a diverse portfolio of non-resident clients, providing tailored advisory on wealth management, investments, and international banking.</li>
+    <li>Coordinated across compliance, legal, and investment departments; conducted financial assessments and identified cross-selling opportunities.</li>
+    <li>Enhanced operational efficiency and led strategic outreach initiatives contributing to branch growth and market presence.</li>
+   </ul>
+  </div></article>
+  <article class="job rv"><div class="jc">
+   <div class="jh"><div><h3>Assistant Manager, Sales</h3><div class="bank">Axis Bank Limited</div></div><div class="when">Apr 2020 to Jan 2022</div></div>
+   <ul>
+    <li>Led a high-performing sales team, consistently surpassing targets and driving overall revenue growth.</li>
+    <li>Developed and executed strategic sales plans, leveraging analytics to optimise processes and identify market opportunities.</li>
+   </ul>
+  </div></article>
+  <article class="job rv"><div class="jc">
+   <div class="jh"><div><h3>Business Development Officer</h3><div class="bank">Axis Bank Limited</div></div><div class="when">Jan 2019 to Mar 2020</div></div>
+   <ul><li>Mentored team members and led customer service delivery, consistently exceeding sales targets and exploring new markets.</li></ul>
+  </div></article>
+  <article class="job rv"><div class="jc">
+   <div class="jh"><div><h3>Business Development Executive</h3><div class="bank">Axis Bank Limited</div></div><div class="when">Jan 2018 to Jan 2019</div></div>
+   <ul><li>Engaged potential clients, introduced banking products, and played a key role in achieving individual and team sales targets.</li></ul>
+  </div></article>
+ </div>
+</div></section>
+
+<section class="band alt" id="awards"><div class="wrap">
+ <h2 class="rv">Recognised for results</h2>
+ <p class="lead rv">Awards earned at Axis Bank for sales, insurance and NRI business.</p>
+ <div class="awards">
+  <div class="card aw rv"><svg class="medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><strong>2018–19</strong><h3>Best Performer of the Year</h3><p>Axis Retail Banking Business Hub</p></div>
+  <div class="card aw rv d1"><svg class="medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 21h8"/></svg><strong>3 times</strong><h3>Life Insurance Oscar Trophy</h3><p>Axis Bank Kerala Circle, 2017, 2018 and 2019</p></div>
+  <div class="card aw rv d2"><svg class="medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><strong>Champion</strong><h3>Axis General Insurance Champion Medal</h3><p>Awarded by the Circle Head</p></div>
+  <div class="card aw rv"><svg class="medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><strong>₹3 crore</strong><h3>Axis Wild Card Entry Program</h3><p>Milestone achieved in loan products</p></div>
+  <div class="card aw rv d1"><svg class="medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 21h8"/></svg><strong>Twice</strong><h3>Axis NRI Homecoming Contest Winner</h3><p>June and December sessions</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+ <h2 class="rv">What I bring</h2>
+ <div class="mq" aria-label="Core competencies"><div>
+  <span>Branch Operations &amp; P&amp;L</span><span>Team Leadership &amp; Mentoring</span><span>Business Development</span><span>Client Relationship Management</span><span>Regulatory Compliance &amp; Risk</span><span>Revenue Growth &amp; Cross-Selling</span><span>Trade Finance &amp; Wealth Mgmt</span><span>NRI &amp; Corporate Banking</span><span>Strategic Sales Planning</span>
+  <span aria-hidden="true">Branch Operations &amp; P&amp;L</span><span aria-hidden="true">Team Leadership &amp; Mentoring</span><span aria-hidden="true">Business Development</span><span aria-hidden="true">Client Relationship Management</span><span aria-hidden="true">Regulatory Compliance &amp; Risk</span><span aria-hidden="true">Revenue Growth &amp; Cross-Selling</span><span aria-hidden="true">Trade Finance &amp; Wealth Mgmt</span><span aria-hidden="true">NRI &amp; Corporate Banking</span><span aria-hidden="true">Strategic Sales Planning</span>
+ </div></div>
+ <div class="edu">
+  <div class="card rv"><h3>Education</h3>
+   <div class="item"><b>B.Tech, Information Technology</b><span>Anna University · 2016</span></div>
+   <div class="item"><b>Intermediate, Computer Science</b><span>CBSE Board · 2012</span></div>
+  </div>
+  <div class="card rv d1"><h3>Certifications and licences</h3>
+   <div class="item"><b>IRDA Licence Holder</b></div>
+   <div class="item"><b>Customer Service Foundations</b><span>LinkedIn</span></div>
+   <div class="item"><b>Sales Channel Management</b><span>LinkedIn</span></div>
+   <div class="item"><b>Quality Management for Operational Excellence</b><span>LinkedIn</span></div>
+  </div>
+  <div class="card rv d2"><h3>Languages</h3>
+   <div class="item"><b>English · Malayalam · Hindi · Tamil</b><span>Comfortable serving clients in all four</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt contact" id="contact">
+ <div class="orb b" style="left:-200px;right:auto;top:-160px;bottom:auto"></div>
+ <div class="wrap">
+  <div class="rv">
+   <h2>Let's talk about your banking needs</h2>
+   <p class="lead">Send me a message and I'll get back to you.</p>
+   <div class="btns"><a class="btn p" href="mailto:sijuraj.95@gmail.com">Email me</a><a class="btn s" href="https://linkedin.com/in/sijuraj">Connect on LinkedIn</a></div>
+  </div>
+  <ul class="cl rv d1">
+   <li><span>Email</span><a href="mailto:sijuraj.95@gmail.com">sijuraj.95@gmail.com</a></li>
+   <li><span>LinkedIn</span><a href="https://linkedin.com/in/sijuraj">linkedin.com/in/sijuraj</a></li>
+   <li class="phone"><span>Phone</span><b><a href="tel:+917034507351">7034507351</a> / <a href="tel:+919074402126">9074402126</a></b></li>
+   <li><span>Based in</span><b>Varkala, Trivandrum, Kerala</b></li>
+  </ul>
+ </div>
+</section>
+
+<footer>Sijuraj · Relationship Manager · Kerala, India</footer>
+
+
+<script>
+{
+ const root=document.documentElement;
+ root.classList.add('js');
+
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const count=el=>{
+  const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  if(still||!to){return}
+  const t0=performance.now(),dur=1400;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-(1-k)**3));el.textContent=pre+v+suf;if(k<1)requestAnimationFrame(step)};
+  el.textContent=pre+'0'+suf;requestAnimationFrame(step);
+ };
+ const targets=document.querySelectorAll('.rv,.tl,.num');
+ const showAll=()=>targets.forEach(el=>el.classList.add('in'));
+ if('IntersectionObserver' in window&&!still){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in');if(el.classList.contains('num'))count(el);io.unobserve(el)}})},{threshold:.15,rootMargin:'0px 0px -5% 0px'});
+  targets.forEach(el=>io.observe(el));
+  setTimeout(showAll,10000);
+ }else showAll();
+}
+</script>
+</body>
+</html>
