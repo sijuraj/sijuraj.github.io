@@ -83,9 +83,10 @@ nav b i{font-style:normal;color:var(--acc)}
 
 /* trust counters */
 .trust{background:var(--acc);color:var(--on);padding-block:clamp(36px,5vw,60px)}
-.trust .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.trust .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;row-gap:34px}
 .stat{padding:4px clamp(10px,2vw,24px);border-left:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
-.stat:first-child{border-left:0;padding-left:0}
+.stat:nth-child(3n+1){border-left:0;padding-left:0}
+.stat.big strong{font-size:clamp(44px,6vw,72px)}
 .stat strong{display:block;font:700 clamp(34px,4.6vw,56px)/1 Sora,sans-serif;margin-bottom:8px;font-variant-numeric:tabular-nums}
 .stat p{font-size:15px;line-height:1.4;margin:0;font-weight:500}
 .banks{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:26px;font:600 18px Sora,sans-serif;color:var(--soft)}
@@ -170,8 +171,8 @@ footer{padding:28px max(5vw,16px) calc(28px + env(safe-area-inset-bottom,0px));f
  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
  .stage{max-width:340px}
  .trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+ .stat:nth-child(4){border-left:1px solid color-mix(in srgb,var(--on) 22%,transparent);padding-left:clamp(10px,2vw,24px)}
  .stat:nth-child(odd){border-left:0;padding-left:0}
- .stat:last-child{grid-column:1/-1}
  .svc,.groups,.edu{grid-template-columns:minmax(0,1fr)}
  .scroll{display:none}
  .navcta{margin-left:auto}
@@ -220,13 +221,14 @@ footer{padding:28px max(5vw,16px) calc(28px + env(safe-area-inset-bottom,0px));f
    <div class="face"><div><b>S</b><small>Photo coming soon</small></div></div>
    <div class="chip c1"><strong>8+ years</strong><span>in banking</span></div>
    <div class="chip c2"><strong>Best Performer</strong><span>of the Year 2018–19</span></div>
-   <div class="chip c3"><strong>₹3 crore</strong><span>loan milestone</span></div>
+   <div class="chip c3"><strong>6,000+</strong><span>satisfied customers</span></div>
   </div>
  </div>
 </header>
 
 <section class="trust" aria-label="Track record"><div class="wrap">
- <div class="stat rv"><strong class="num" data-to="8" data-suf="+">8+</strong><p>Years of banking experience</p></div>
+ <div class="stat big rv"><strong class="num" data-to="6000" data-suf="+" data-fmt="in">6,000+</strong><p>Satisfied customers</p></div>
+ <div class="stat rv d1"><strong class="num" data-to="8" data-suf="+">8+</strong><p>Years of banking experience</p></div>
  <div class="stat rv d1"><strong class="num" data-to="3">3</strong><p>Leading banks: ICICI, IndusInd, Axis</p></div>
  <div class="stat rv d2"><strong class="num" data-to="5">5</strong><p>Roles, from executive to deputy manager</p></div>
  <div class="stat rv d3"><strong class="num" data-to="3" data-pre="₹" data-suf=" cr">₹3 cr</strong><p>Loan products milestone at Axis Bank</p></div>
@@ -359,7 +361,7 @@ footer{padding:28px max(5vw,16px) calc(28px + env(safe-area-inset-bottom,0px));f
   const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';
   if(still||!to){return}
   const t0=performance.now(),dur=1400;
-  const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-(1-k)**3));el.textContent=pre+v+suf;if(k<1)requestAnimationFrame(step)};
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-(1-k)**3));el.textContent=pre+(el.dataset.fmt?v.toLocaleString('en-IN'):v)+suf;if(k<1)requestAnimationFrame(step)};
   el.textContent=pre+'0'+suf;requestAnimationFrame(step);
  };
  const targets=document.querySelectorAll('.rv,.tl,.num');
